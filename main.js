@@ -130,8 +130,9 @@ function renderPrograms(filter) {
           <span class="program-duration">🕐 ${p.duration}</span>
           ${p.bestseller
             ? `<span class="bestseller-badge">БЕСТСЕЛЛЕР</span>`
-            : `<button class="btn-secondary" onclick="openModal()">Подробнее</button>`
+            : ''
           }
+          <button class="btn-secondary" onclick="openModal()">Подробнее</button>
         </div>
       </div>
     </div>
@@ -177,12 +178,26 @@ function toggleFaq(i) {
 }
 
 // ── MODAL ──
+let autoCloseTimer = null;
+
+function resetForm() {
+  document.getElementById('formContent').style.display = '';
+  document.getElementById('formSuccess').style.display = 'none';
+  document.getElementById('leadForm').reset();
+  ['name', 'phone'].forEach(id => document.getElementById(id).classList.remove('error'));
+}
+
 function openModal() {
+  resetForm();
   document.getElementById('modalOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
 function closeModal() {
+  if (autoCloseTimer !== null) {
+    clearTimeout(autoCloseTimer);
+    autoCloseTimer = null;
+  }
   document.getElementById('modalOverlay').classList.remove('open');
   document.body.style.overflow = '';
 }
@@ -196,39 +211,38 @@ document.addEventListener('keydown', e => {
 });
 
 // ── FORM ──
+const REQUIRED_FIELDS = ['name', 'phone'];
+
+function validateField(el) {
+  const hasValue = el.value.trim().length > 0;
+  el.classList.toggle('error', !hasValue);
+  return hasValue;
+}
+
 function submitForm(e) {
   e.preventDefault();
-  const name = document.getElementById('name');
-  const phone = document.getElementById('phone');
-  let valid = true;
-
-  if (!name.value.trim()) {
-    name.classList.add('error');
-    valid = false;
-  } else {
-    name.classList.remove('error');
-  }
-
-  if (!phone.value.trim()) {
-    phone.classList.add('error');
-    valid = false;
-  } else {
-    phone.classList.remove('error');
-  }
+  const valid = REQUIRED_FIELDS
+    .map(id => validateField(document.getElementById(id)))
+    .every(Boolean);
 
   if (!valid) return;
 
   document.getElementById('formContent').style.display = 'none';
   document.getElementById('formSuccess').style.display = 'block';
 
-  setTimeout(closeModal, 3000);
+  autoCloseTimer = setTimeout(closeModal, 3000);
 }
 
-['name', 'phone'].forEach(id => {
+REQUIRED_FIELDS.forEach(id => {
   document.getElementById(id).addEventListener('input', function() {
-    if (this.value.trim()) this.classList.remove('error');
+    validateField(this);
   });
 });
+
+// ── MISC ──
+function scrollToFaq() {
+  document.getElementById('faq').scrollIntoView({ behavior: 'smooth' });
+}
 
 // ── INIT ──
 renderPrograms('all');

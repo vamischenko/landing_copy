@@ -8,6 +8,7 @@
   --light-gray: #F5F5F5;
   --white: #FFFFFF;
   --border: #E0E0E0;
+  --error: #E53E3E;
 }
 
 html { scroll-behavior: smooth; }
@@ -269,7 +270,7 @@ body {
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 .tab-btn.active, .tab-btn:hover {
   background: var(--dark);
@@ -359,7 +360,7 @@ body {
   cursor: pointer;
   transition: background 0.2s;
 }
-.btn-secondary:hover { background: #333; }
+.btn-secondary:hover { background: #2D2D2D; }
 .program-card.featured .program-tag {
   background: rgba(255,90,31,0.15);
 }
@@ -541,7 +542,7 @@ body {
 }
 .modal-overlay.open {
   opacity: 1;
-  pointer-events: all;
+  pointer-events: auto;
 }
 .modal {
   background: var(--white);
@@ -605,9 +606,9 @@ body {
   outline: none;
 }
 .form-input:focus { border-color: var(--orange); }
-.form-input.error { border-color: #E53E3E; }
+.form-input.error { border-color: var(--error); }
 .form-error {
-  color: #E53E3E;
+  color: var(--error);
   font-size: 12px;
   margin-top: 4px;
   display: none;

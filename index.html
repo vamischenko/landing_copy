@@ -121,7 +121,7 @@
     <p class="section-desc">Напишите нам и подберём программу под вашу цель и уровень. Это бесплатно и быстро.</p>
     <div class="cta-band-actions">
       <button class="btn-primary" onclick="openModal()">Подобрать программу</button>
-      <button class="btn-ghost" onclick="document.getElementById('faq').scrollIntoView({behavior:'smooth'})">Частые вопросы</button>
+      <button class="btn-ghost" onclick="scrollToFaq()">Частые вопросы</button>
     </div>
   </div>
 </section>
@@ -151,7 +151,7 @@
     <button class="modal-close" onclick="closeModal()">×</button>
 
     <div id="formContent">
-      <div class="modal-title">Подобрать программу</div>
+      <h2 class="modal-title">Подобрать программу</h2>
       <p class="modal-sub">Оставьте заявку — свяжемся и подберём программу бесплатно.</p>
 
       <form id="leadForm" onsubmit="submitForm(event)" novalidate>
