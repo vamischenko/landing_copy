@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Фитнес с Катей Усмановой</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <a href="#" class="logo">Катя<span>Усманова</span></a>
+  <button class="header-btn" onclick="openModal()">Выбрать программу</button>
+</header>
+
+<!-- ════════════════════════════════════════════
+     ЭКРАН 1: HERO
+═════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">580 000+ учениц уже тренируются</div>
+      <h1 class="hero-title">
+        Приведите тело в форму
+        <span class="highlight">с чемпионкой Катей Усмановой</span>
+      </h1>
+      <p class="hero-sub">Без диет, голода и запретов</p>
+      <p class="hero-sub">С пользой для здоровья</p>
+      <p class="hero-sub">Похудеть, подтянуть попу и живот, восстановиться после родов</p>
+
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="openModal()">Выбрать программу</button>
+        <span class="hero-note">Первые результаты уже на 6-й день</span>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">580<span>K+</span></span>
+          <span class="stat-label">учениц</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">15<span>+</span></span>
+          <span class="stat-label">лет опыта</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">4–6</span>
+          <span class="stat-label">кг за 1 месяц</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-title">Достижения тренера</div>
+        <div class="achievement">
+          <div class="achievement-icon">🏆</div>
+          <div class="achievement-text">
+            <strong>Вице-чемпионка мира</strong> и чемпионка России по фитнес-бикини
+          </div>
+        </div>
+        <div class="achievement">
+          <div class="achievement-icon">💪</div>
+          <div class="achievement-text">
+            <strong>15+ лет</strong> профессионального тренерства
+          </div>
+        </div>
+        <div class="achievement">
+          <div class="achievement-icon">👶</div>
+          <div class="achievement-text">
+            Мать двоих детей — <strong>похудела на 20 кг</strong> за 100 дней
+          </div>
+        </div>
+        <div class="achievement">
+          <div class="achievement-icon">🚀</div>
+          <div class="achievement-text">
+            Автор первых масштабных <strong>марафонов стройности</strong> в России
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     ЭКРАН 2: PROGRAMS
+═════════════════════════════════════════════ -->
+<section class="section programs-section" id="programs">
+  <div class="section-inner">
+    <div class="section-label">Программы</div>
+    <h2 class="section-title">Найдите программу под свою цель</h2>
+    <p class="section-desc">Домашние тренировки, зал, восстановление после родов, питание — всё в одном месте.</p>
+
+    <div class="programs-tabs">
+      <button class="tab-btn active" onclick="filterPrograms('all', this)">Все</button>
+      <button class="tab-btn" onclick="filterPrograms('home', this)">Дома</button>
+      <button class="tab-btn" onclick="filterPrograms('gym', this)">Зал</button>
+      <button class="tab-btn" onclick="filterPrograms('postpartum', this)">После родов</button>
+      <button class="tab-btn" onclick="filterPrograms('nutrition', this)">Питание</button>
+    </div>
+
+    <div class="programs-grid" id="programsGrid"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     ЭКРАН 3: FAQ
+═════════════════════════════════════════════ -->
+<section class="section faq-section" id="faq">
+  <div class="section-inner">
+    <div class="section-label">Вопросы и ответы</div>
+    <h2 class="section-title">Отвечаем на вопросы</h2>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div>
+    <h2 class="section-title">Не знаете, с чего начать?</h2>
+    <p class="section-desc">Напишите нам и подберём программу под вашу цель и уровень. Это бесплатно и быстро.</p>
+    <div class="cta-band-actions">
+      <button class="btn-primary" onclick="openModal()">Подобрать программу</button>
+      <button class="btn-ghost" onclick="document.getElementById('faq').scrollIntoView({behavior:'smooth'})">Частые вопросы</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="#" class="footer-logo">Катя<span>Усманова</span></a>
+      <div class="footer-links">
+        <a href="#">Оферта</a>
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Служба заботы</a>
+      </div>
+    </div>
+    <hr class="footer-divider" />
+    <p class="footer-legal">
+      ООО «Онлайн Фитнес» · ИНН 7734434533 · ОГРН 1207700175209<br>
+      Москва, ул. Щукинская, д.2 · © 2024 Все права защищены
+    </p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+
+    <div id="formContent">
+      <div class="modal-title">Подобрать программу</div>
+      <p class="modal-sub">Оставьте заявку — свяжемся и подберём программу бесплатно.</p>
+
+      <form id="leadForm" onsubmit="submitForm(event)" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="name">Ваше имя</label>
+          <input class="form-input" type="text" id="name" placeholder="Как вас зовут?" autocomplete="given-name" />
+          <span class="form-error">Введите ваше имя</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="phone">Телефон или Telegram</label>
+          <input class="form-input" type="tel" id="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" />
+          <span class="form-error">Введите телефон или ник в Telegram</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="goal">Ваша цель</label>
+          <div class="select-wrapper">
+            <select class="form-select" id="goal">
+              <option value="">Выберите цель</option>
+              <option value="lose_weight">Похудеть</option>
+              <option value="glutes">Прокачать ягодицы</option>
+              <option value="abs">Плоский живот</option>
+              <option value="gym">Тренировки в зале</option>
+              <option value="postpartum">Восстановление после родов</option>
+              <option value="nutrition">Правильное питание</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="form-submit">Получить программу бесплатно</button>
+        <p class="form-privacy">
+          Нажимая кнопку, вы соглашаетесь с
+          <a href="#">политикой конфиденциальности</a>
+        </p>
+      </form>
+    </div>
+
+    <div class="form-success" id="formSuccess">
+      <div class="form-success-icon">🎉</div>
+      <div class="form-success-title">Заявка отправлена!</div>
+      <p class="form-success-text">Мы свяжемся с вами в ближайшее время и подберём идеальную программу под вашу цель.</p>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
